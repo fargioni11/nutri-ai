@@ -1,0 +1,4 @@
+"id","fdc_id","seq_num","amount","measure_unit_id","portion_description","modifier","gram_weight"
+"1","1001","1","1","1000","","","158"
+"2","1004","1","1","9999","tablespoon","","13.5"
+"3","1004","2","1","9999","","bad","0"

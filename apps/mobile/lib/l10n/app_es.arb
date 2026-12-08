@@ -1,0 +1,1207 @@
+{
+  "@@locale": "es",
+  "appTitle": "Nutri AI",
+  "retry": "Reintentar",
+  "cancel": "Cancelar",
+  "save": "Guardar",
+  "add": "Agregar",
+  "done": "Listo",
+  "next": "Siguiente",
+  "back": "Atrás",
+  "undo": "Deshacer",
+  "close": "Cerrar",
+  "loading": "Cargando…",
+  "errorNetwork": "No pudimos conectarnos. Revisá tu conexión e intentá de nuevo.",
+  "errorSessionExpired": "Tu sesión expiró. Volvé a ingresar.",
+  "errorValidation": "Revisá los datos ingresados.",
+  "errorNotFound": "No encontramos lo que buscabas.",
+  "errorServer": "Tuvimos un problema de nuestro lado. Probá de nuevo en unos minutos.",
+  "errorUnknown": "Algo salió mal. Intentá de nuevo.",
+  "errorInvalidCredentials": "Email o contraseña incorrectos.",
+  "errorEmailTaken": "Ya existe una cuenta con ese email.",
+  "errorUnderage": "Nutri AI está disponible solo para personas de 18 años o más.",
+  "welcomeTitle": "Comé con calma,\nregistrá con claridad",
+  "welcomeSubtitle": "Tu diario de alimentación y bienestar, sin culpas ni juicios.",
+  "welcomeCreateAccount": "Crear cuenta",
+  "welcomeLogin": "Ya tengo cuenta",
+  "wellnessDisclaimer": "Nutri AI es una herramienta de bienestar general. No brinda diagnóstico ni tratamiento y no reemplaza el consejo de profesionales de la salud.",
+  "emailLabel": "Email",
+  "passwordLabel": "Contraseña",
+  "displayNameLabel": "Nombre (opcional)",
+  "loginTitle": "Ingresar",
+  "loginButton": "Ingresar",
+  "registerTitle": "Crear cuenta",
+  "registerButton": "Crear cuenta",
+  "emailRequired": "Ingresá tu email",
+  "emailInvalid": "Ingresá un email válido",
+  "passwordRequired": "Ingresá tu contraseña",
+  "passwordTooShort": "La contraseña debe tener al menos 10 caracteres",
+  "confirmAdultLabel": "Confirmo que tengo 18 años o más",
+  "confirmAdultRequired": "Necesitás confirmar que tenés 18 años o más",
+  "acceptTermsLabel": "Acepto los términos y la política de privacidad",
+  "acceptTermsRequired": "Necesitás aceptar los términos para continuar",
+  "noAccountCta": "¿No tenés cuenta? Creala",
+  "haveAccountCta": "¿Ya tenés cuenta? Ingresá",
+  "showPassword": "Mostrar contraseña",
+  "hidePassword": "Ocultar contraseña",
+  "onboardingTitle": "Contanos sobre vos",
+  "onboardingStepOf": "Paso {current} de {total}",
+  "@onboardingStepOf": {
+    "placeholders": {
+      "current": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "birthDateTitle": "¿Cuándo naciste?",
+  "birthDateSelect": "Elegir fecha",
+  "birthDateRequired": "Elegí tu fecha de nacimiento",
+  "sexTitle": "Sexo biológico",
+  "sexHelp": "Lo usamos solo para estimar tu gasto de energía.",
+  "sexFemale": "Femenino",
+  "sexMale": "Masculino",
+  "bodyTitle": "Altura y peso",
+  "heightLabel": "Altura (cm)",
+  "weightLabel": "Peso (kg)",
+  "heightRange": "Ingresá una altura entre 120 y 230 cm",
+  "weightRange": "Ingresá un peso entre 35 y 300 kg",
+  "activityTitle": "¿Qué tan activo es tu día a día?",
+  "activitySedentary": "Sedentario",
+  "activitySedentaryHelp": "Poco movimiento, mayormente sentado",
+  "activityLight": "Liviano",
+  "activityLightHelp": "Caminatas o ejercicio suave 1–3 días",
+  "activityModerate": "Moderado",
+  "activityModerateHelp": "Ejercicio moderado 3–5 días",
+  "activityActive": "Activo",
+  "activityActiveHelp": "Ejercicio intenso 6–7 días",
+  "activityVeryActive": "Muy activo",
+  "activityVeryActiveHelp": "Trabajo físico o entrenamiento diario exigente",
+  "goalTitle": "¿Cuál es tu objetivo?",
+  "goalLose": "Bajar de peso",
+  "goalMaintain": "Mantener mi peso",
+  "goalGain": "Subir de peso",
+  "rateTitle": "Ritmo semanal",
+  "rateNone": "Sin cambio de peso (0 kg)",
+  "rateKg": "{rate} kg por semana",
+  "@rateKg": {
+    "placeholders": {
+      "rate": {
+        "type": "String"
+      }
+    }
+  },
+  "rateHelp": "Un ritmo gradual suele ser más fácil de sostener.",
+  "reviewTitle": "Revisá tus datos",
+  "timezoneLabel": "Zona horaria",
+  "calculateTargets": "Calcular mis objetivos",
+  "resultTitle": "Tus objetivos diarios",
+  "resultSubtitle": "Son una referencia orientativa calculada a partir de tus datos.",
+  "minimumAppliedNote": "Aplicamos un mínimo de energía para cuidarte.",
+  "start": "Empezar",
+  "warningLowBmi": "Por tu peso actual, ajustamos el objetivo a mantener. Cuidarte también es eso.",
+  "warningRateClamped": "Ajustamos el ritmo semanal a uno más gradual y sostenible.",
+  "warningEnergyFloor": "Tu objetivo de energía se ajustó a un mínimo recomendado.",
+  "warningConsultProfessional": "Te sugerimos conversar con un profesional de la salud para que te acompañe en tu objetivo.",
+  "warningGeneric": "Revisamos tus datos y ajustamos algunos valores.",
+  "today": "Hoy",
+  "yesterday": "Ayer",
+  "previousDay": "Día anterior",
+  "nextDay": "Día siguiente",
+  "goToToday": "Ir a hoy",
+  "energy": "Energía",
+  "kcalUnit": "kcal",
+  "consumedOf": "de {target} kcal",
+  "@consumedOf": {
+    "placeholders": {
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "remainingKcal": "Quedan {value} kcal",
+  "@remainingKcal": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "overTargetKcal": "{value} kcal sobre el objetivo",
+  "@overTargetKcal": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "noTarget": "Sin objetivo definido",
+  "energyRingSemantics": "Energía consumida: {consumed} de {target} kilocalorías. {status}",
+  "@energyRingSemantics": {
+    "placeholders": {
+      "consumed": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "macrosTitle": "Nutrientes",
+  "protein": "Proteínas",
+  "carbs": "Carbohidratos",
+  "fat": "Grasas",
+  "fiber": "Fibra",
+  "sugar": "Azúcares",
+  "saturatedFat": "Grasas saturadas",
+  "sodium": "Sodio",
+  "macroValue": "{value} / {target} g",
+  "@macroValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "macroValueNoTarget": "{value} g",
+  "@macroValueNoTarget": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "macroSemantics": "{name}: {value} de {target} gramos",
+  "@macroSemantics": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "value": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "incompleteDataHint": "Algunos alimentos no informan todos sus nutrientes; estos totales podrían ser algo mayores.",
+  "water": "Agua",
+  "waterOf": "{total} de {target} ml",
+  "@waterOf": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "waterTotal": "{total} ml",
+  "@waterTotal": {
+    "placeholders": {
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "addWaterAmount": "+{amount} ml",
+  "@addWaterAmount": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "addWaterSemantics": "Agregar {amount} mililitros de agua",
+  "@addWaterSemantics": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "waterAdded": "Sumaste {amount} ml de agua",
+  "@waterAdded": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "breakfast": "Desayuno",
+  "lunch": "Almuerzo",
+  "dinner": "Cena",
+  "snack": "Colación",
+  "addFoodToMeal": "Agregar a {meal}",
+  "@addFoodToMeal": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "mealEmpty": "Todavía no registraste nada.",
+  "dayEmptyHint": "Tu día está en blanco. Empezá por lo que quieras, sin presión.",
+  "offlineBanner": "Sin conexión. Mostramos los últimos datos guardados.",
+  "offlineBannerNoData": "Sin conexión.",
+  "pendingSync": "{count, plural, =1{1 registro pendiente de sincronizar} other{{count} registros pendientes de sincronizar}}",
+  "@pendingSync": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "entryDeleted": "Registro eliminado",
+  "entryQueued": "Sin conexión: lo guardamos y se sincroniza al volver.",
+  "entryPortion": "{quantity} × {portion} ({grams} g)",
+  "@entryPortion": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "portion": {
+        "type": "String"
+      },
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "entryGrams": "{grams} g",
+  "@entryGrams": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "kcalValue": "{value} kcal",
+  "@kcalValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "editEntryHint": "Tocá para editar, deslizá para eliminar",
+  "navToday": "Hoy",
+  "navWeight": "Peso",
+  "navSettings": "Ajustes",
+  "searchTitle": "Buscar alimento",
+  "searchHint": "Ej.: manzana, arroz, yogur",
+  "searchPrompt": "Escribí al menos 2 letras para buscar.",
+  "searchNoResults": "No encontramos resultados para “{query}”.",
+  "@searchNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "demoBadge": "Demo",
+  "kcalPer100g": "{value} kcal / 100 g",
+  "@kcalPer100g": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "createCustomFood": "Crear alimento propio",
+  "loadMore": "Cargar más",
+  "clearSearch": "Borrar búsqueda",
+  "nutrientsPer100g": "Nutrientes cada 100 g",
+  "portionLabel": "Porción",
+  "gramsOption": "Gramos",
+  "quantityLabel": "Cantidad",
+  "gramsLabel": "Gramos",
+  "mealLabel": "Comida",
+  "sourceLabel": "Fuente: {source}",
+  "@sourceLabel": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "addToDiary": "Agregar al diario",
+  "addedTitle": "Agregado a {meal}",
+  "@addedTitle": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "addedNutrients": "Calculado para {grams} g",
+  "@addedNutrients": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "decrease": "Disminuir",
+  "increase": "Aumentar",
+  "demoDataNote": "Datos sintéticos de demostración: no son valores reales de referencia.",
+  "gramsInvalid": "Ingresá una cantidad mayor a 0",
+  "createFoodTitle": "Nuevo alimento",
+  "foodNameLabel": "Nombre",
+  "brandLabel": "Marca (opcional)",
+  "per100gSection": "Valores cada 100 g",
+  "optionalUnknownHint": "Dejá vacío lo que no sepas: lo mostraremos como desconocido.",
+  "energyField": "Energía (kcal)",
+  "proteinField": "Proteínas (g)",
+  "carbsField": "Carbohidratos (g)",
+  "fatField": "Grasas (g)",
+  "fiberField": "Fibra (g)",
+  "sugarField": "Azúcares (g)",
+  "saturatedFatField": "Grasas saturadas (g)",
+  "sodiumField": "Sodio (mg)",
+  "portionSection": "Porción habitual (opcional)",
+  "portionNameField": "Nombre de la porción",
+  "portionGramsField": "Gramos de la porción",
+  "requiredField": "Campo obligatorio",
+  "invalidNumber": "Ingresá un número válido",
+  "createFoodButton": "Guardar alimento",
+  "editEntryTitle": "Editar registro",
+  "saveChanges": "Guardar cambios",
+  "weightTitle": "Peso",
+  "logTodayWeight": "Peso de hoy",
+  "weightSaved": "Peso guardado",
+  "recentWeights": "Registros recientes",
+  "weightEmpty": "Todavía no registraste tu peso. Cuando quieras, empezá por hoy.",
+  "weightChartTitle": "Últimos 30 días",
+  "weightChartSemantics": "Gráfico de peso: {count} registros, entre {min} y {max} kg",
+  "@weightChartSemantics": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "weightKgValue": "{value} kg",
+  "@weightKgValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "weightNote": "El peso varía día a día; mirá la tendencia, no un número aislado.",
+  "settingsTitle": "Ajustes",
+  "language": "Idioma",
+  "languageSystem": "Según el sistema",
+  "languageSpanish": "Español",
+  "languageEnglish": "English",
+  "theme": "Tema",
+  "themeSystem": "Según el sistema",
+  "themeLight": "Claro",
+  "themeDark": "Oscuro",
+  "preferences": "Preferencias",
+  "haptics": "Vibración al agregar",
+  "hapticsHelp": "Una vibración suave confirma cada registro.",
+  "account": "Cuenta",
+  "logout": "Cerrar sesión",
+  "deleteAccount": "Eliminar cuenta",
+  "deleteAccountConfirmTitle": "¿Eliminar tu cuenta?",
+  "deleteAccountConfirmBody": "Se borrarán tu cuenta y todos tus datos de forma permanente. Esta acción no se puede deshacer.",
+  "deleteAccountConfirm": "Eliminar definitivamente",
+  "about": "Acerca de",
+  "aboutBody": "Nutri AI te ayuda a registrar lo que comés y tomás, con información clara y sin juicios. Los objetivos y valores nutricionales son estimaciones orientativas calculadas por nuestro servidor; algunos alimentos no informan todos sus nutrientes y en ese caso los mostramos como desconocidos (—).",
+  "disclaimerTitle": "Aviso de bienestar",
+  "signedInAs": "Sesión iniciada como {email}",
+  "@signedInAs": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
+  "aiLogTitle": "Registrar con IA",
+  "aiLogOpen": "Registrar con IA",
+  "aiIntro": "Describí lo que comiste o sacá una foto. La IA sólo sugiere: vos elegís el alimento, ajustás los gramos y confirmás. Las calorías salen de la base de alimentos, no del modelo.",
+  "aiTextLabel": "¿Qué comiste?",
+  "aiTextHint": "Ej.: arroz con pollo y una ensalada",
+  "aiAnalyze": "Analizar",
+  "aiTakePhoto": "Cámara",
+  "aiPickPhoto": "Galería",
+  "aiAnalyzing": "Analizando…",
+  "aiSimulatedTitle": "Resultado simulado",
+  "aiSimulatedBody": "No hay un proveedor de IA conectado: estas sugerencias son datos de demostración. Revisalas antes de registrar.",
+  "aiWarningNoFood": "No detectamos comida. Probá con otra descripción o registrá manualmente.",
+  "aiWarningHiddenFat": "Puede haber aceite, manteca o salsas que no se ven. Si los usaste, agregalos aparte.",
+  "aiWarningLowQuality": "La imagen no es muy clara; las sugerencias pueden ser menos precisas.",
+  "aiConfidenceLow": "Confianza baja",
+  "aiConfidenceMedium": "Confianza media",
+  "aiConfidenceHigh": "Confianza alta",
+  "aiRange": "Estimado: {min}–{max} g",
+  "@aiRange": {
+    "placeholders": {
+      "min": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "aiMatchLabel": "Alimento de la base",
+  "aiGramsLabel": "Gramos",
+  "aiGramsInvalid": "Ingresá entre 1 y 5000 g",
+  "aiNoMatch": "No encontramos este alimento en la base.",
+  "aiSearchManually": "Buscar manualmente",
+  "aiInclude": "Incluir {label}",
+  "@aiInclude": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      }
+    }
+  },
+  "aiConfirm": "{count, plural, =0{Elegí al menos un ítem} =1{Registrar 1 ítem} other{Registrar {count} ítems}}",
+  "@aiConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiLogged": "{count, plural, =1{Registramos 1 ítem.} other{Registramos {count} ítems.}}",
+  "@aiLogged": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "aiPartialFailure": "Se registraron {done} de {total}. Revisá los pendientes y volvé a intentar.",
+  "@aiPartialFailure": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "aiPhotoUnavailable": "No pudimos abrir la cámara o la galería.",
+  "errorAiDailyLimit": "Llegaste al límite diario de análisis con IA. Podés seguir registrando manualmente.",
+  "errorAiUnavailable": "El análisis con IA no está disponible ahora. Registrá la comida manualmente.",
+  "errorAiTimeout": "El análisis tardó demasiado. Probá de nuevo o registrá manualmente.",
+  "errorAiRefused": "Este contenido no se pudo analizar.",
+  "errorUnsupportedImage": "Formato de imagen no admitido. Usá JPG, PNG o WebP de hasta 5 MB.",
+  "errorRateLimited": "Demasiados intentos. Esperá un momento y volvé a probar.",
+  "barcodeOpen": "Escanear código de barras",
+  "barcodeTitle": "Escanear código",
+  "barcodeHint": "Apuntá la cámara al código de barras del envase. Si no se lee, ingresalo a mano.",
+  "barcodeCameraSemantics": "Vista de la cámara para escanear códigos de barras",
+  "barcodeCameraDenied": "Sin permiso de cámara. Podés habilitarlo en los ajustes del teléfono o ingresar el código a mano.",
+  "barcodeCameraUnavailable": "La cámara no está disponible. Ingresá el código a mano.",
+  "barcodeTorchOn": "Encender linterna",
+  "barcodeTorchOff": "Apagar linterna",
+  "barcodeManualLabel": "Código (8 a 14 dígitos)",
+  "barcodeManualSubmit": "Buscar código",
+  "barcodeInvalidFormat": "Ingresá entre 8 y 14 dígitos.",
+  "barcodeInvalidCheckDigit": "El código no es válido. Revisá los números.",
+  "barcodeLookingUp": "Buscando producto…",
+  "barcodeCode": "Código {code}",
+  "@barcodeCode": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "barcodeNotFoundTitle": "No encontramos este producto",
+  "barcodeNotFoundBody": "Podés crearlo con los datos de la etiqueta; quedará guardado sólo para vos con este código.",
+  "barcodeCreateFood": "Crear alimento con este código",
+  "barcodeScanAgain": "Escanear otro",
+  "barcodeLabel": "Código de barras",
+  "barcodeSavedWithFood": "Se guarda con el alimento para encontrarlo la próxima vez.",
+  "aiVoiceStart": "Dictar",
+  "aiVoiceStop": "Terminar dictado",
+  "aiVoiceListening": "Escuchando… decí lo que comiste. Tocá ■ para terminar.",
+  "aiVoicePrivacy": "El dictado usa el reconocimiento de voz de tu teléfono (puede procesarse en servidores de Apple o Google). Nutri AI sólo recibe el texto, que podés revisar antes de analizar.",
+  "aiVoiceUnavailable": "No pudimos usar el micrófono. Revisá el permiso en los ajustes del teléfono o escribí lo que comiste.",
+  "aiVoiceError": "El dictado se interrumpió. Probá de nuevo o escribí lo que comiste.",
+  "recipesOpen": "Mis recetas",
+  "recipesTitle": "Mis recetas",
+  "recipesEmpty": "Todavía no creaste recetas. Armá una con sus ingredientes y la calculamos por porción.",
+  "recipeNew": "Nueva receta",
+  "recipeSummaryLine": "{servings, plural, =1{1 porción} other{{servings} porciones}} de {grams} g · {kcal} kcal por porción",
+  "@recipeSummaryLine": {
+    "placeholders": {
+      "servings": {
+        "type": "int"
+      },
+      "grams": {
+        "type": "String"
+      },
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeEditTitle": "Editar receta",
+  "recipeNewTitle": "Nueva receta",
+  "recipeNameLabel": "Nombre de la receta",
+  "recipeServingsLabel": "Porciones que rinde",
+  "recipeServingsDecrease": "Menos porciones",
+  "recipeServingsIncrease": "Más porciones",
+  "recipeCookedWeightLabel": "Peso final cocido (opcional, g)",
+  "recipeCookedWeightHelp": "Si pesás la preparación terminada, el cálculo por porción es más preciso (el agua que se evapora o absorbe cambia el peso).",
+  "recipeIngredientsSection": "Ingredientes",
+  "recipeIngredientsEmpty": "Agregá al menos un ingrediente.",
+  "recipeAddIngredient": "Agregar ingrediente",
+  "recipeRemoveIngredient": "Quitar {name}",
+  "@recipeRemoveIngredient": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeIngredientGrams": "Gramos",
+  "recipeGramsInvalid": "Entre 0,01 y 5000 g",
+  "recipeWeightInvalid": "Entre 1 y 20000 g",
+  "recipeSave": "Guardar receta",
+  "recipeSaved": "Receta guardada.",
+  "recipeDiscardTitle": "¿Descartar cambios?",
+  "recipeDiscard": "Descartar",
+  "ingredientPickerTitle": "Elegí un ingrediente",
+  "ingredientPickerHint": "Buscá un alimento (las recetas no pueden ser ingredientes)",
+  "recipeYield": "Rinde {servings, plural, =1{1 porción} other{{servings} porciones}} de {grams} g",
+  "@recipeYield": {
+    "placeholders": {
+      "servings": {
+        "type": "int"
+      },
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeWeights": "Ingredientes crudos: {raw} g · Peso final: {finalWeight} g",
+  "@recipeWeights": {
+    "placeholders": {
+      "raw": {
+        "type": "String"
+      },
+      "finalWeight": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeWeightCooked": "pesado cocido",
+  "recipeWeightRaw": "suma de crudos",
+  "recipeIncomplete": "Algún ingrediente no informa {nutrients}. Lo mostramos como desconocido (—) para no subestimar; podés reemplazar ese ingrediente.",
+  "@recipeIncomplete": {
+    "placeholders": {
+      "nutrients": {
+        "type": "String"
+      }
+    }
+  },
+  "recipePerPortion": "Por porción ({grams} g)",
+  "@recipePerPortion": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "recipePer100g": "Por 100 g",
+  "recipeIngredientLine": "{grams} g · {kcal} kcal",
+  "@recipeIngredientLine": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      },
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeLogQuantity": "{quantity} porciones",
+  "@recipeLogQuantity": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeLogButton": "Registrar en {meal}",
+  "@recipeLogButton": {
+    "placeholders": {
+      "meal": {
+        "type": "String"
+      }
+    }
+  },
+  "recipeLogged": "Registramos tu receta.",
+  "recipeEdit": "Editar",
+  "recipeDelete": "Eliminar receta",
+  "recipeDeleteConfirmTitle": "¿Eliminar esta receta?",
+  "recipeDeleteConfirmBody": "Lo que ya registraste en tu diario se conserva.",
+  "recipeDeleted": "Receta eliminada.",
+  "recipeCalcNote": "Calculado en nuestro servidor con los datos de cada ingrediente. Es una estimación orientativa.",
+  "errorYieldOutOfRange": "El peso final no es coherente con los ingredientes (debe estar entre 0,1 y 4 veces el peso crudo). Revisalo o dejalo vacío.",
+  "errorNestedRecipe": "Una receta no puede tener otra receta como ingrediente.",
+  "errorIngredientNotFound": "Algún ingrediente ya no está disponible. Quitalo y volvé a intentar.",
+  "errorRecipeTooLarge": "La receta supera los 20 kg de ingredientes.",
+  "shoppingTitle": "Lista de compras",
+  "shoppingAddLabel": "Agregar algo a la lista",
+  "shoppingAdd": "Agregar",
+  "shoppingLabelRequired": "Escribí qué querés comprar.",
+  "shoppingEmpty": "Tu lista está vacía. Agregá productos a mano o sumá los ingredientes de tus recetas.",
+  "shoppingPendingSection": "Para comprar",
+  "shoppingCheckedSection": "Comprado",
+  "shoppingClearChecked": "Quitar comprados",
+  "shoppingClearCheckedConfirm": "{count, plural, =1{¿Quitar 1 producto comprado de la lista?} other{¿Quitar {count} productos comprados de la lista?}}",
+  "@shoppingClearCheckedConfirm": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingRemove": "Quitar",
+  "shoppingItemRemoved": "Quitado de la lista.",
+  "shoppingEditTitle": "Editar producto",
+  "shoppingLabelField": "Producto",
+  "shoppingGramsField": "Cantidad en gramos (opcional)",
+  "shoppingGramsInvalid": "Ingresá una cantidad entre 0,01 y 100.000 g, o dejala vacía.",
+  "shoppingGramsValue": "{grams} g",
+  "@shoppingGramsValue": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingPending": "{count, plural, =1{1 cambio sin sincronizar} other{{count} cambios sin sincronizar}}",
+  "@shoppingPending": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingOffline": "Sin conexión: ves tu copia local. Tus cambios se guardan y se sincronizan al volver.",
+  "shoppingNoData": "Sin conexión. Abrí la lista con internet al menos una vez, o agregá productos ahora.",
+  "shoppingDropped": "Algunos cambios no se pudieron guardar en el servidor y se descartaron.",
+  "shoppingFromRecipes": "Sumar recetas",
+  "shoppingFromRecipesTitle": "Sumar ingredientes de recetas",
+  "shoppingFromRecipesHint": "Elegí cuántas porciones vas a preparar. Sumamos los gramos de cada ingrediente; si ya está en la lista sin comprar, se suman ahí.",
+  "shoppingFromRecipesSubmit": "{count, plural, =0{Elegí al menos una receta} =1{Agregar 1 receta} other{Agregar {count} recetas}}",
+  "@shoppingFromRecipesSubmit": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "shoppingFromRecipesDone": "Agregamos los ingredientes a tu lista.",
+  "shoppingNeedsConnection": "Para sumar recetas necesitás conexión.",
+  "shoppingNoRecipes": "Todavía no tenés recetas.",
+  "shoppingServings": "{servings} porciones",
+  "@shoppingServings": {
+    "placeholders": {
+      "servings": {
+        "type": "String"
+      }
+    }
+  },
+  "shoppingView": "Ver lista",
+  "recipeAddToShopping": "Agregar ingredientes a la lista de compras",
+  "errorListFull": "Tu lista llegó al máximo de 300 productos. Quitá algunos para seguir.",
+  "navPlan": "Plan",
+  "planTitle": "Plan semanal",
+  "planPreviousWeek": "Semana anterior",
+  "planNextWeek": "Semana siguiente",
+  "planThisWeek": "Ir a esta semana",
+  "planWeekRange": "{from} – {to}",
+  "@planWeekRange": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "planDayKcal": "{kcal} kcal",
+  "@planDayKcal": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "planDayKcalOfTarget": "{kcal} de {target} kcal",
+  "@planDayKcalOfTarget": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "planDayIncomplete": "Algunos alimentos no informan calorías: el total puede ser mayor.",
+  "planToday": "Hoy",
+  "planEmptyDay": "Nada planificado.",
+  "planAdd": "Agregar",
+  "planAddSemantics": "Agregar al plan del {date}",
+  "@planAddSemantics": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "planLog": "Registrar en el diario",
+  "planLogged": "Registrado",
+  "planLoggedMessage": "Lo registramos en tu diario.",
+  "planEdit": "Editar",
+  "planRemove": "Quitar del plan",
+  "planRemoved": "Quitado del plan.",
+  "planActions": "Acciones de {food}",
+  "@planActions": {
+    "placeholders": {
+      "food": {
+        "type": "String"
+      }
+    }
+  },
+  "planEditorNew": "Planificar comida",
+  "planEditorEdit": "Editar ítem del plan",
+  "planMealField": "Comida",
+  "planAmountPortion": "Porción",
+  "planAmountGrams": "Gramos",
+  "planGramsField": "Cantidad en gramos",
+  "planGramsInvalid": "Ingresá una cantidad entre 0,01 y 5000 g.",
+  "planQuantityDecrease": "Menos",
+  "planQuantityIncrease": "Más",
+  "planPortionAmount": "{quantity} × {portion} ({grams} g)",
+  "@planPortionAmount": {
+    "placeholders": {
+      "quantity": {
+        "type": "String"
+      },
+      "portion": {
+        "type": "String"
+      },
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "planGramsAmount": "{grams} g",
+  "@planGramsAmount": {
+    "placeholders": {
+      "grams": {
+        "type": "String"
+      }
+    }
+  },
+  "planEntryKcal": "{kcal} kcal",
+  "@planEntryKcal": {
+    "placeholders": {
+      "kcal": {
+        "type": "String"
+      }
+    }
+  },
+  "planToShopping": "Generar lista de compras",
+  "planToShoppingBody": "Sumamos a tu lista de compras lo que necesitan los ítems de esta semana que todavía no registraste. Las recetas se convierten en sus ingredientes.",
+  "planToShoppingConfirm": "Generar",
+  "planToShoppingDone": "Agregamos lo planificado a tu lista de compras.",
+  "planCalcNote": "Cantidades y calorías calculadas en nuestro servidor con los datos actuales de cada alimento. Son estimaciones orientativas.",
+  "errorPlanEmpty": "No hay nada planificado sin registrar en esta semana.",
+  "errorPlanDayFull": "Ese día ya tiene el máximo de 40 ítems.",
+  "errorDateOutOfRange": "Esa fecha está fuera del rango permitido: hasta 31 días atrás (y, para el plan, hasta 120 días adelante).",
+  "habitsTitle": "Hábitos",
+  "habitsOpen": "Hábitos de la semana",
+  "habitsOpenSubtitle": "Metas flexibles, sin rachas que se rompen.",
+  "habitsChoose": "Elegir hábitos",
+  "habitsIntro": "Elegí pocos hábitos y cuántos días por semana. Cada semana empieza de cero: no hay rachas que se rompen ni días perdidos.",
+  "habitsEmpty": "Todavía no elegiste hábitos.",
+  "habitLogDay": "Registrar lo que como",
+  "habitLogDayHint": "Se marca solo cuando registrás algo en el diario.",
+  "habitWater": "Llegar a mi objetivo de agua",
+  "habitWaterHint": "Se marca solo con el agua que registrás.",
+  "habitFiber": "Llegar a mi objetivo de fibra",
+  "habitFiberHint": "Se marca solo con tu diario. Si un alimento no informa fibra, ese día queda «sin datos».",
+  "habitVegetables": "Comer verduras",
+  "habitVegetablesHint": "Lo marcás vos tocando el día.",
+  "habitMovement": "Moverme un rato",
+  "habitMovementHint": "Lo marcás vos tocando el día.",
+  "habitUnavailable": "Completá tu perfil para tener este objetivo.",
+  "habitTargetDays": "{count, plural, =1{1 día por semana} other{{count} días por semana}}",
+  "@habitTargetDays": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitTargetDecrease": "Menos días",
+  "habitTargetIncrease": "Más días",
+  "habitProgress": "{done} de {target} días",
+  "@habitProgress": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "target": {
+        "type": "int"
+      }
+    }
+  },
+  "habitReached": "Meta de la semana cumplida. ¡Bien ahí!",
+  "habitInProgress": "Cada día que sumás cuenta.",
+  "habitPastWeek": "Esta semana sumaste {count, plural, =0{ningún día} =1{1 día} other{{count} días}}. La próxima empieza de cero.",
+  "@habitPastWeek": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "habitFutureWeek": "La semana todavía no empezó.",
+  "habitDayDone": "{day}: hecho",
+  "@habitDayDone": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "habitDayNotDone": "{day}: sin marcar",
+  "@habitDayNotDone": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "habitDayPending": "{day}: todavía podés",
+  "@habitDayPending": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "habitDayNoData": "{day}: sin datos",
+  "@habitDayNoData": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "habitDayUpcoming": "{day}: próximamente",
+  "@habitDayUpcoming": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "habitDayToggleHint": "Tocá para marcar o desmarcar",
+  "reminders": "Recordatorios",
+  "remindersHelp": "Avisos suaves en este teléfono, sólo si los activás.",
+  "remindersTitle": "Recordatorios",
+  "remindersIntro": "Activá sólo los que te sirvan. Se programan en este teléfono, sin enviar datos a ningún servidor, y si ya registraste esa comida o llegaste al agua del día, no te avisamos.",
+  "remindersPrivacy": "Los avisos no muestran calorías ni otros datos de salud, porque pueden verse con el teléfono bloqueado.",
+  "remindersInexact": "El sistema puede demorar el aviso unos minutos para cuidar la batería.",
+  "remindersPermissionDenied": "Para recibir recordatorios, permití las notificaciones de Nutri AI en los ajustes del teléfono.",
+  "remindersPermissionOff": "Las notificaciones de Nutri AI están desactivadas en el teléfono: los recordatorios no van a aparecer.",
+  "remindersOpenSettings": "Abrir ajustes",
+  "remindersChannelName": "Recordatorios",
+  "reminderBreakfast": "Desayuno",
+  "reminderLunch": "Almuerzo",
+  "reminderDinner": "Cena",
+  "reminderWater": "Agua",
+  "reminderHabits": "Hábitos del día",
+  "reminderAt": "Todos los días a las {time}",
+  "@reminderAt": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderChangeTime": "Cambiar horario de {name}",
+  "@reminderChangeTime": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "reminderBodyBreakfast": "Cuando puedas, ¿registramos el desayuno?",
+  "reminderBodyLunch": "Cuando puedas, ¿registramos el almuerzo?",
+  "reminderBodyDinner": "Cuando puedas, ¿registramos la cena?",
+  "reminderBodyWater": "¿Un vaso de agua? Podés sumarlo en un toque.",
+  "reminderBodyHabits": "Si querés, marcá tus hábitos de hoy.",
+  "navCoach": "Coach",
+  "coachTitle": "Coach",
+  "coachIntro": "Te ayudo con ideas simples y hábitos a partir de tus registros de los últimos 7 días. No soy un profesional de la salud: no doy diagnósticos, dietas para enfermedades ni cifras de calorías.",
+  "coachPrivacy": "Las conversaciones no se guardan y se borran al cerrar sesión.",
+  "coachSimulated": "Modo demo: las respuestas son simuladas, no vienen de un modelo de IA real.",
+  "coachStarterWeek": "¿Cómo viene mi semana?",
+  "coachStarterBreakfast": "Ideas de desayuno",
+  "coachStarterDinner": "Ideas de cena rápida",
+  "coachInputHint": "Escribí tu pregunta",
+  "coachSend": "Enviar",
+  "coachTyping": "El coach está escribiendo…",
+  "coachNewChat": "Nueva conversación",
+  "coachRemaining": "{count, plural, =0{No te quedan mensajes por hoy} =1{Te queda 1 mensaje hoy} other{Te quedan {count} mensajes hoy}}",
+  "@coachRemaining": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "coachSafetyTitle": "Esto es importante",
+  "coachSaveMemory": "Guardar en la memoria: «{text}»",
+  "@coachSaveMemory": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "coachMemorySaved": "Guardado en la memoria del coach",
+  "coachDismiss": "No, gracias",
+  "coachRetry": "Reintentar",
+  "coachYouSaid": "Vos: {text}",
+  "@coachYouSaid": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "coachSaid": "Coach: {text}",
+  "@coachSaid": {
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "memoryTitle": "Memoria del coach",
+  "memoryIntro": "Si la activás, el coach recuerda las preferencias que vos elijas (por ejemplo, «soy vegetariana» o «entreno a la mañana») para darte ideas más útiles.",
+  "memorySwitch": "Recordar mis preferencias",
+  "memoryConsentTitle": "¿Activar la memoria?",
+  "memoryConsentBody": "Se guardan en tu cuenta sólo las notas que agregues o aceptes. No guardamos datos de salud (enfermedades, medicación, alergias) ni tus conversaciones. Podés borrar notas cuando quieras y, si desactivás la memoria, se borran todas.",
+  "memoryConsentAccept": "Activar",
+  "memoryDisableTitle": "¿Desactivar la memoria?",
+  "memoryDisableBody": "Se borran todas las notas guardadas. No se puede deshacer.",
+  "memoryDisableConfirm": "Desactivar y borrar",
+  "memoryAddHint": "Agregá una preferencia",
+  "memoryAdd": "Agregar",
+  "memoryEmpty": "Todavía no hay notas.",
+  "memoryDelete": "Borrar nota",
+  "memoryClearAll": "Borrar todas las notas",
+  "memoryClearTitle": "¿Borrar todas las notas?",
+  "memoryClearConfirm": "Borrar todo",
+  "memoryCount": "{count} de {max} notas",
+  "@memoryCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "memoryUsage": "Usaste {used} de {limit} mensajes en las últimas 24 horas.",
+  "@memoryUsage": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "errorCoachDailyLimit": "Llegaste al límite de mensajes del coach por hoy. Podés volver mañana.",
+  "errorMemoryDisabled": "Activá la memoria del coach para guardar notas.",
+  "errorMemorySensitive": "No guardamos datos de salud en la memoria del coach. Podés guardar preferencias, como «no me gusta el pescado».",
+  "errorMemoryFull": "La memoria del coach está llena. Borrá alguna nota para agregar otra.",
+  "exportData": "Exportar mis datos",
+  "exportDataHelp": "Descargá una copia de todo lo que guardamos sobre vos",
+  "exportDataTitle": "Exportar tus datos",
+  "exportDataBody": "Vamos a generar un archivo JSON con tu cuenta, perfil, comidas, agua, peso, recetas, planes, hábitos y notas del coach. Incluye datos de salud: guardalo en un lugar seguro y compartilo sólo con quien elijas.",
+  "exportDataConfirm": "Exportar",
+  "exportDataDone": "Exportación lista",
+  "subscriptionTitle": "Plan y suscripción",
+  "subscriptionHelp": "Tu plan y los límites diarios de IA",
+  "planFree": "Plan gratuito",
+  "planPremium": "Premium",
+  "planRenewsOn": "Se renueva el {date}",
+  "@planRenewsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "planEndsOn": "Activo hasta el {date} (no se renueva)",
+  "@planEndsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "planEndedOn": "Premium terminó el {date}",
+  "@planEndedOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "planNoExpiry": "Sin vencimiento",
+  "planLimits": "Por día: {ai} análisis con IA y {coach} mensajes del coach.",
+  "@planLimits": {
+    "placeholders": {
+      "ai": {
+        "type": "int"
+      },
+      "coach": {
+        "type": "int"
+      }
+    }
+  },
+  "premiumIncludes": "Qué incluye Premium",
+  "premiumIncludesBody": "Más análisis de comidas con IA y más mensajes con el coach por día. Registrar comidas, agua y peso, las recetas, el plan, los hábitos y la exportación de tus datos son siempre gratis.",
+  "purchasesUnavailable": "Las compras no están disponibles en esta versión de la app.",
+  "noOffers": "No hay planes disponibles en este momento.",
+  "subscribe": "Suscribirme",
+  "restorePurchases": "Restaurar compras",
+  "manageInStore": "Podés cancelar o cambiar tu suscripción desde la tienda (App Store o Google Play).",
+  "subscriptionSandbox": "Entorno de prueba: las compras usan cuentas sandbox de la tienda y no se cobran.",
+  "subscriptionActivated": "¡Listo! Premium está activo.",
+  "subscriptionPending": "La tienda confirmó la operación. Premium puede tardar unos minutos en activarse; volvé a abrir esta pantalla más tarde.",
+  "subscriptionBillingIssue": "La tienda no pudo cobrar la renovación. Actualizá tu medio de pago en la tienda para conservar Premium.",
+  "subscriptionStoreError": "La tienda no pudo completar la operación ({code}).",
+  "@subscriptionStoreError": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "deleteAccountSubscriptionNote": "Si tenés una suscripción, cancelala en la tienda: eliminar la cuenta no la cancela.",
+  "healthImportTitle": "Importar peso desde Salud",
+  "healthImportHelp": "Traé tu peso desde Apple Salud o Health Connect",
+  "healthStoreApple": "Apple Salud",
+  "healthStoreConnect": "Health Connect",
+  "healthImportIntro": "Podés traer los pesos que ya registraste en {store} para no cargarlos dos veces. Vas a ver la lista y elegir cuáles importar.",
+  "@healthImportIntro": {
+    "placeholders": {
+      "store": {
+        "type": "String"
+      }
+    }
+  },
+  "healthImportPrivacy": "Sólo pedimos permiso para leer tu peso; no leemos otros datos ni escribimos nada. Los valores importados quedan marcados como «de Salud». Podés quitar el permiso cuando quieras desde los ajustes del sistema.",
+  "healthUnsupported": "Este dispositivo no tiene Apple Salud ni Health Connect disponibles.",
+  "healthNeedsInstall": "Para importar necesitás instalar o actualizar Health Connect desde Google Play.",
+  "healthInstall": "Abrir Google Play",
+  "healthRead": "Leer pesos de los últimos {days} días",
+  "@healthRead": {
+    "placeholders": {
+      "days": {
+        "type": "int"
+      }
+    }
+  },
+  "healthPermissionDenied": "No se otorgó permiso para leer el peso. Podés habilitarlo en Health Connect.",
+  "healthReadError": "No pudimos leer los datos de Salud. Probá de nuevo.",
+  "healthAlreadyInApp": "{count, plural, =1{1 día ya coincide con la app.} other{{count} días ya coinciden con la app.}}",
+  "@healthAlreadyInApp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "healthOutOfRange": "{count, plural, =1{1 valor fuera de rango se omitió.} other{{count} valores fuera de rango se omitieron.}}",
+  "@healthOutOfRange": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "healthNothingNew": "No hay pesos nuevos para importar.",
+  "healthNothingNewApple": "No hay pesos nuevos para importar. Si no diste permiso, podés habilitarlo en Ajustes › Salud › Acceso a datos.",
+  "healthReplaces": "Reemplaza {value} cargado en la app",
+  "@healthReplaces": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "healthImportSelected": "{count, plural, =0{Elegí qué días importar} =1{Importar 1 peso} other{Importar {count} pesos}}",
+  "@healthImportSelected": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "healthImported": "{count, plural, =1{Importamos 1 peso.} other{Importamos {count} pesos.}}",
+  "@healthImported": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "healthImportedPartial": "Importamos {done}; {failed} no se pudieron guardar. Probá de nuevo.",
+  "@healthImportedPartial": {
+    "placeholders": {
+      "done": {
+        "type": "int"
+      },
+      "failed": {
+        "type": "int"
+      }
+    }
+  },
+  "weightFromHealth": "De Salud"
+}

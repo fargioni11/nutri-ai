@@ -1,0 +1,7 @@
+packages:
+  - apps/api
+onlyBuiltDependencies:
+  - "@prisma/engines"
+  - prisma
+  - argon2
+  - "@nestjs/core"

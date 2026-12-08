@@ -1,0 +1,442 @@
+// Nutri AI — data model. Nutrient columns are nullable: NULL = unknown, never zero.
+generator client {
+  provider     = "prisma-client"
+  output       = "../src/generated/prisma"
+  moduleFormat = "cjs"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum AuthProvider {
+  LOCAL
+  SUPABASE
+}
+
+enum Sex {
+  female
+  male
+}
+
+enum ActivityLevel {
+  sedentary
+  light
+  moderate
+  active
+  very_active
+}
+
+enum Goal {
+  lose
+  maintain
+  gain
+}
+
+enum FoodSourceCode {
+  SYNTHETIC_DEMO
+  USDA_FDC
+  OFF
+  USER
+  RECIPE
+}
+
+enum FoodState {
+  raw
+  cooked
+  prepared
+  packaged
+}
+
+enum MealType {
+  breakfast
+  lunch
+  dinner
+  snack
+}
+
+enum EntryOrigin {
+  search
+  barcode
+  manual
+  ai_photo
+  ai_text
+  recipe
+  plan
+}
+
+model User {
+  id                   String       @id @default(uuid()) @db.Uuid
+  email                String       @unique
+  passwordHash         String?
+  authProvider         AuthProvider @default(LOCAL)
+  externalId           String?      @unique
+  displayName          String?
+  locale               String       @default("es-AR")
+  acceptedTermsVersion String
+  adultConfirmedAt     DateTime
+  createdAt            DateTime     @default(now())
+  updatedAt            DateTime     @updatedAt
+
+  profile       Profile?
+  targets       Targets?
+  refreshTokens RefreshToken[]
+  foods         Food[]
+  diaryEntries  DiaryEntry[]
+  hydration     HydrationEntry[]
+  weights       WeightEntry[]
+  aiAnalyses    AiAnalysis[]
+  recipes       Recipe[]
+  shoppingItems ShoppingItem[]
+  shoppingReqs  ShoppingRequest[]
+  planEntries   PlanEntry[]
+  habitSettings HabitSetting[]
+  habitChecks   HabitCheckin[]
+  coachSettings CoachSettings?
+  coachMemory   CoachMemory[]
+  subscription  Subscription?
+  billingEvents BillingEvent[]
+}
+
+model RefreshToken {
+  id         String    @id @default(uuid()) @db.Uuid
+  userId     String    @db.Uuid
+  familyId   String    @db.Uuid
+  tokenHash  String    @unique
+  expiresAt  DateTime
+  revokedAt  DateTime?
+  replacedAt DateTime?
+  createdAt  DateTime  @default(now())
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([familyId])
+}
+
+model Profile {
+  userId        String        @id @db.Uuid
+  birthDate     DateTime      @db.Date
+  sex           Sex
+  heightCm      Decimal       @db.Decimal(5, 1)
+  weightKg      Decimal       @db.Decimal(5, 1)
+  activityLevel ActivityLevel
+  goal          Goal
+  weeklyRateKg  Decimal       @db.Decimal(3, 2)
+  timezone      String
+  updatedAt     DateTime      @updatedAt
+  user          User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Targets {
+  userId         String   @id @db.Uuid
+  energyKcal     Int
+  proteinG       Int
+  carbsG         Int
+  fatG           Int
+  fiberG         Int
+  waterMl        Int
+  method         String
+  minimumApplied Boolean
+  computedAt     DateTime @default(now())
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Food {
+  id              String             @id @default(uuid()) @db.Uuid
+  name            String
+  nameEn          String?
+  searchText      String
+  brand           String?
+  barcode         String?
+  state           FoodState?
+  sourceCode      FoodSourceCode
+  sourceReference String?
+  ownerId         String?            @db.Uuid
+  /// Hidden from search (e.g. deleted recipe) but still resolvable for diary history.
+  archived        Boolean            @default(false)
+  energyKcal      Decimal?           @db.Decimal(10, 3)
+  proteinG        Decimal?           @db.Decimal(10, 3)
+  carbsG          Decimal?           @db.Decimal(10, 3)
+  fatG            Decimal?           @db.Decimal(10, 3)
+  fiberG          Decimal?           @db.Decimal(10, 3)
+  sugarG          Decimal?           @db.Decimal(10, 3)
+  saturatedFatG   Decimal?           @db.Decimal(10, 3)
+  sodiumMg        Decimal?           @db.Decimal(10, 3)
+  createdAt       DateTime           @default(now())
+  owner           User?              @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  portions        FoodPortion[]
+  diaryEntries    DiaryEntry[]
+  recipe          Recipe?
+  usedInRecipes   RecipeIngredient[]
+  shoppingItems   ShoppingItem[]
+  planEntries     PlanEntry[]
+
+  @@index([barcode])
+  @@index([ownerId])
+  // pg_trgm GIN index for fuzzy search (extension created in the init migration).
+  @@index([searchText(ops: raw("gin_trgm_ops"))], map: "Food_searchText_trgm_idx", type: Gin)
+}
+
+model FoodPortion {
+  id          String       @id @default(uuid()) @db.Uuid
+  foodId      String       @db.Uuid
+  label       String
+  labelEn     String?
+  grams       Decimal      @db.Decimal(8, 2)
+  isDefault   Boolean      @default(false)
+  sortOrder   Int          @default(0)
+  food        Food         @relation(fields: [foodId], references: [id], onDelete: Cascade)
+  entries     DiaryEntry[]
+  planEntries PlanEntry[]
+
+  @@index([foodId])
+}
+
+model DiaryEntry {
+  id            String       @id @default(uuid()) @db.Uuid
+  userId        String       @db.Uuid
+  clientId      String       @db.Uuid
+  date          DateTime     @db.Date
+  mealType      MealType
+  origin        EntryOrigin  @default(search)
+  foodId        String       @db.Uuid
+  portionId     String?      @db.Uuid
+  quantity      Decimal?     @db.Decimal(8, 2)
+  grams         Decimal      @db.Decimal(8, 2)
+  energyKcal    Decimal?     @db.Decimal(10, 3)
+  proteinG      Decimal?     @db.Decimal(10, 3)
+  carbsG        Decimal?     @db.Decimal(10, 3)
+  fatG          Decimal?     @db.Decimal(10, 3)
+  fiberG        Decimal?     @db.Decimal(10, 3)
+  sugarG        Decimal?     @db.Decimal(10, 3)
+  saturatedFatG Decimal?     @db.Decimal(10, 3)
+  sodiumMg      Decimal?     @db.Decimal(10, 3)
+  createdAt     DateTime     @default(now())
+  updatedAt     DateTime     @updatedAt
+  user          User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  food          Food         @relation(fields: [foodId], references: [id], onDelete: Cascade)
+  portion       FoodPortion? @relation(fields: [portionId], references: [id], onDelete: SetNull)
+
+  @@unique([userId, clientId])
+  @@index([userId, date])
+}
+
+/// A user's recipe; materializes a private derived Food (ADR-0008).
+model Recipe {
+  id            String             @id @default(uuid()) @db.Uuid
+  ownerId       String             @db.Uuid
+  foodId        String             @unique @db.Uuid
+  name          String
+  servings      Int
+  cookedWeightG Decimal?           @db.Decimal(8, 2)
+  createdAt     DateTime           @default(now())
+  updatedAt     DateTime           @updatedAt
+  owner         User               @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  food          Food               @relation(fields: [foodId], references: [id], onDelete: Cascade)
+  ingredients   RecipeIngredient[]
+
+  @@index([ownerId])
+}
+
+model RecipeIngredient {
+  id        String  @id @default(uuid()) @db.Uuid
+  recipeId  String  @db.Uuid
+  foodId    String  @db.Uuid
+  grams     Decimal @db.Decimal(8, 2)
+  sortOrder Int     @default(0)
+  recipe    Recipe  @relation(fields: [recipeId], references: [id], onDelete: Cascade)
+  // NoAction: a referenced food cannot be deleted under a recipe; account deletion
+  // removes recipes first (MeService.deleteAccount).
+  food      Food    @relation(fields: [foodId], references: [id], onDelete: NoAction)
+
+  @@index([recipeId])
+  @@index([foodId])
+}
+
+/// One shopping list per user. `id` is generated on the device so offline
+/// upserts/deletes replay idempotently.
+model ShoppingItem {
+  id        String   @id @db.Uuid
+  userId    String   @db.Uuid
+  label     String
+  foodId    String?  @db.Uuid
+  grams     Decimal? @db.Decimal(10, 2)
+  checked   Boolean  @default(false)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  food      Food?    @relation(fields: [foodId], references: [id], onDelete: SetNull)
+
+  @@index([userId])
+}
+
+/// Processed "add from recipes" requests (idempotency for retries).
+model ShoppingRequest {
+  userId    String   @db.Uuid
+  requestId String   @db.Uuid
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, requestId])
+}
+
+model HydrationEntry {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  clientId  String   @db.Uuid
+  date      DateTime @db.Date
+  amountMl  Int
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, clientId])
+  @@index([userId, date])
+}
+
+/// Where a weight came from (ADR-0016): typed in the app or imported from
+/// Apple Health / Health Connect after the person confirmed it.
+enum WeightSource {
+  manual
+  health
+}
+
+model WeightEntry {
+  id        String       @id @default(uuid()) @db.Uuid
+  userId    String       @db.Uuid
+  date      DateTime     @db.Date
+  weightKg  Decimal      @db.Decimal(5, 2)
+  source    WeightSource @default(manual)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+}
+
+// Metadata only: no images, prompts or raw model output are persisted.
+model AiAnalysis {
+  id             String   @id @default(uuid()) @db.Uuid
+  userId         String   @db.Uuid
+  provider       String
+  model          String
+  inputKind      String
+  isSimulated    Boolean
+  candidateCount Int
+  inputTokens    Int?
+  outputTokens   Int?
+  latencyMs      Int
+  outcome        String
+  createdAt      DateTime @default(now())
+  user           User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, createdAt])
+}
+
+/// A planned meal item (ADR-0010). The id is generated on the device and
+/// doubles as the diary clientId when the item is logged (idempotent).
+/// Grams and nutrients are derived on read from current food data.
+model PlanEntry {
+  id        String       @id @db.Uuid
+  userId    String       @db.Uuid
+  date      DateTime     @db.Date
+  mealType  MealType
+  foodId    String       @db.Uuid
+  portionId String?      @db.Uuid
+  quantity  Decimal?     @db.Decimal(8, 2)
+  /// Grams resolved at save time; used when the portion no longer exists.
+  grams     Decimal      @db.Decimal(8, 2)
+  createdAt DateTime     @default(now())
+  updatedAt DateTime     @updatedAt
+  user      User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  food      Food         @relation(fields: [foodId], references: [id], onDelete: Cascade)
+  portion   FoodPortion? @relation(fields: [portionId], references: [id], onDelete: SetNull)
+
+  @@index([userId, date])
+}
+
+/// Closed catalog of positive habits (ADR-0011). No calorie-restriction habits.
+enum HabitKind {
+  log_day
+  water
+  fiber
+  vegetables
+  movement
+}
+
+/// Weekly flexible goal: reach the habit on [targetDays] of 7 days.
+model HabitSetting {
+  userId     String    @db.Uuid
+  kind       HabitKind
+  active     Boolean   @default(true)
+  targetDays Int
+  createdAt  DateTime  @default(now())
+  updatedAt  DateTime  @updatedAt
+  user       User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, kind])
+}
+
+/// Manual check-in for habits the app cannot derive from the diary.
+model HabitCheckin {
+  userId    String    @db.Uuid
+  kind      HabitKind
+  date      DateTime  @db.Date
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, kind, date])
+}
+
+/// Coach memory consent (ADR-0013). Off by default; turning it off deletes notes.
+model CoachSettings {
+  userId         String    @id @db.Uuid
+  memoryEnabled  Boolean   @default(false)
+  consentVersion String?
+  consentedAt    DateTime?
+  updatedAt      DateTime  @updatedAt
+  user           User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// A preference note the person chose to keep (never health data; ≤ 140 chars).
+/// Conversations themselves are never stored.
+model CoachMemory {
+  id        String   @id @default(uuid()) @db.Uuid
+  userId    String   @db.Uuid
+  text      String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+/// Premium entitlement mirrored from RevenueCat webhooks (ADR-0015).
+/// Active while `expiresAt` is null (lifetime) or in the future.
+model Subscription {
+  userId       String    @id @db.Uuid
+  entitlement  String
+  environment  String
+  productId    String?
+  store        String?
+  periodType   String?
+  expiresAt    DateTime?
+  willRenew    Boolean
+  billingIssue Boolean   @default(false)
+  /// Timestamp of the last applied event: older events are ignored (out of order).
+  lastEventAt  DateTime
+  updatedAt    DateTime  @updatedAt
+  user         User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+/// Processed webhook events, by RevenueCat event id (idempotency + audit).
+/// Metadata only; deleted with the account.
+model BillingEvent {
+  id          String   @id
+  type        String
+  environment String
+  userId      String?  @db.Uuid
+  outcome     String
+  eventAt     DateTime
+  receivedAt  DateTime @default(now())
+  user        User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}

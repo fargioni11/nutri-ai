@@ -1,0 +1,40 @@
+name: CI
+on:
+  push: { branches: [main] }
+  pull_request:
+permissions:
+  contents: read
+concurrency: { group: "ci-${{ github.ref }}", cancel-in-progress: true }
+
+jobs:
+  api:
+    runs-on: ubuntu-24.04
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_USER: nutri, POSTGRES_PASSWORD: nutri_ci, POSTGRES_DB: nutri_test }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U nutri" --health-interval 5s --health-retries 10
+    env:
+      DATABASE_URL_TEST: postgresql://nutri:nutri_ci@localhost:5432/nutri_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with: { node-version-file: .nvmrc, cache: pnpm }
+      - run: pnpm install --frozen-lockfile
+      - run: scripts/quality.sh api
+
+  mobile:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with: { flutter-version: "3.50.2", channel: stable, cache: true }
+      - run: scripts/quality.sh mobile
+      - name: Build Android debug APK (unsigned, artifact only)
+        working-directory: apps/mobile
+        run: flutter build apk --debug
+      - uses: actions/upload-artifact@v4
+        with: { name: app-debug-apk, path: apps/mobile/build/app/outputs/flutter-apk/app-debug.apk, retention-days: 7 }

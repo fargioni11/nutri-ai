@@ -1,0 +1,10 @@
+# Política de privacidad — BORRADOR — REQUIERE REVISIÓN LEGAL (Ley 25.326 AR, GDPR si aplica)
+
+- Datos tratados: cuenta (email), perfil (fecha de nacimiento, sexo, altura, peso, actividad, objetivo, zona horaria), registros de alimentación, hidratación y peso.
+- Datos de salud: sólo para brindar el servicio; **nunca para publicidad** ni venta a terceros.
+- Fotos y textos enviados al análisis con IA: se procesan en el momento y **no se almacenan**; si se usa un proveedor externo (OpenAI/Google), se envían a ese proveedor bajo su política [pendiente: DPA y región].
+- Se guardan sólo métricas técnicas del análisis (proveedor, tokens, latencia).
+- Coach IA: las conversaciones **no se almacenan** (ni en nuestros servidores ni en el dispositivo). Para responder se envía al proveedor el mensaje, los últimos turnos y un resumen agregado de los últimos 7 días (porcentajes de objetivos, sin peso ni calorías ni identidad). La **memoria del coach** es opcional y requiere consentimiento expreso: guarda notas breves de preferencias que la persona confirma; no admite datos de salud; puede borrarse por nota o completa, y se elimina al desactivarla o al eliminar la cuenta.
+- Suscripciones: los pagos los procesan Apple/Google; RevenueCat recibe un identificador de cuenta (no el email) para asociar la compra. Guardamos el estado de la suscripción y metadatos de los eventos (tipo, fecha, resultado), que se borran con la cuenta. Eliminar la cuenta no cancela la suscripción en la tienda. [Pendiente: DPA con RevenueCat; borrado del cliente en RevenueCat.]
+- Apple Salud / Health Connect: sólo si lo pedís, leemos tu peso de los últimos 30 días para que elijas qué importar. No leemos otros datos ni escribimos en Salud; los valores importados se marcan como «de Salud». Los datos de Salud no se usan para publicidad.
+- Derechos: acceso y portabilidad (Ajustes → Exportar mis datos: archivo JSON con todos tus datos), rectificación, eliminación (Ajustes → Eliminar cuenta). [Pendiente: responsable, contacto, autoridad de control.]
