@@ -23,7 +23,7 @@
 | Revisión de seguridad (agente) | 10 hallazgos: 7 corregidos con tests de regresión, 3 abiertos (docs/SECURITY.md) |
 
 ## Terminado
-- **Fase 0:** monorepo pnpm, docs fuente de verdad, ADR-0001..0016, `.claude/{agents,rules,skills}`, CI (`.github/workflows/ci.yml`, no ejecutado: no hay remoto), `scripts/quality.sh`, docker-compose, `.env.example`.
+- **Fase 0:** monorepo pnpm, docs fuente de verdad, ADR-0001..0016, `.claude/{agents,rules,skills}`, CI (`.github/workflows/ci.yml`), `scripts/quality.sh`, docker-compose, `.env.example`.
 - **Fase 1–2 backend:** auth local (argon2id, JWT, refresh rotativo con detección de reuso incl. concurrente), Supabase JWKS + provision (no verificado en vivo), onboarding con objetivos seguros, alimentos (búsqueda por tokens sin acentos + trigram, alimentos propios privados, barcode), diario con aritmética decimal + snapshot + idempotencia por `clientId`, hidratación, peso, progreso, borrado de cuenta en cascada, rate limiting (general/auth/IA).
 - **Fase 1–2 mobile** (agente Flutter, revisado y re-ejecutado): auth con secure storage y refresh en cola, onboarding con warnings amables, dashboard (anillo energía, macros, fibra, agua, comidas), búsqueda/detalle/porciones/alimento propio, editar/borrar con deshacer, peso con gráfico propio, ajustes (idioma, tema, háptica, logout, borrar cuenta), offline (caché por día + outbox FIFO), ARB es/en, modo oscuro, accesibilidad (semántica, 1.5x, 48 dp).
 - **Fase 3 backend:** `/v1/ai/meal-analysis` (imagen/texto), prompt versionado, mock/OpenAI/Gemini, salida validada sin nutrientes, cupo diario atómico, sólo metadatos persistidos, evals de seguridad en CI.
@@ -98,7 +98,7 @@ Node 24 LTS por NestJS 12 ESM + Jest; TS 6.0 (no 7); Prisma 7.10.1 (no RC 8); zo
 1. Red: permitir `fdc.nal.usda.gov`, `world.openfoodfacts.org` para datos reales.
 2. Credenciales/autorización: Supabase, OpenAI/Gemini (facturación), RevenueCat, Firebase/APNs, cuentas de stores.
 3. Android SDK / macOS para builds y dispositivos reales.
-4. Repositorio remoto: el propietario pidió crear el repo en GitHub, pero la integración de esta sesión no puede crear repositorios (403). Falta que el propietario cree `nutri-ai` vacío (privado, sin README) y le dé acceso a la app de Claude en GitHub; el trabajo está commiteado localmente en `main` para empujarlo.
+4. ~~Repositorio remoto~~: resuelto el 2026-12-09 — `github.com/fargioni11/nutri-ai` (privado), `main` publicado.
 
 ## Próxima tarea exacta
 **Fase 8 — hardening y salida** (docs/ROADMAP.md): requiere autorización y cuentas. Mientras tanto, lo que se puede avanzar sin el propietario: revisión de seguridad interna de las fases 6–7 (webhook, exportación, memoria del coach) y auditoría de accesibilidad con las herramientas de Flutter. Necesitan al propietario: cuentas RevenueCat/App Store Connect/Play Console (verificar el webhook con el evento TEST y compras sandbox), credenciales de IA, Firebase/APNs, dispositivos/macOS, red para USDA/OFF y revisión legal/nutricional/profesional.
